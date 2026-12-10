@@ -334,7 +334,7 @@ export default {
   th_blueprint: '工程图纸风',
   th_shadcn: '干净的卡片',
   th_paper: '适合读长文',
-  th_spring: '春天绿，扁平卡片',
+  th_spring: 'spring.io 的两种绿，扁平卡片',
   s6_note: '每一页的右上角也都能随时切换主题和明暗。',
   s6_frame_title: '选中主题下的 TCP 页面',
   s6_catalog: '浏览主题库',

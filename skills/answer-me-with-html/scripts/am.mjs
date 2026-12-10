@@ -2683,7 +2683,7 @@ var LIME = "#80ea6e";
 var spring_default = {
   name: "spring",
   summary: "Spring greens, flat cards",
-  label: { zh: "\u6625\u5929", "zh-Hant": "\u6625\u5929", en: "Spring", ja: "\u6625", he: "\u05D0\u05D1\u05D9\u05D1", tr: "Bahar" },
+  label: { zh: "Spring", "zh-Hant": "Spring", en: "Spring", ja: "Spring", he: "Spring", tr: "Spring" },
   // lang-ok: viewer-facing theme labels
   scope: ["page", "video"],
   tokens: {
@@ -2787,6 +2787,7 @@ var spring_default = {
     }
   },
   css: `/* The guides' two-green bar along the top edge, above the toolbar. */
+& { --spring-out: cubic-bezier(0.23, 1, 0.32, 1); }
 & body::before {
   content: ""; position: fixed; top: 0; inset-inline: 0; height: 6px; z-index: 5;
   background: linear-gradient(90deg, ${GREEN} 50%, ${LIME} 50%);
@@ -2798,6 +2799,36 @@ var spring_default = {
 & .am-panel-id { font-weight: 700; }
 & .am-panel-head h2 { font-weight: 700; letter-spacing: -0.01em; }
 & .am-md blockquote { border-inline-start-color: ${GREEN}; color: var(--ink); }
+/* Motion, on screen and only for a reader who did not ask for less movement. Once per page: the bar draws from the start edge, then the
+   title, the meta line and the intro fade in one after another. Nothing inside a panel animates on load: the sheet planner hides and shows
+   each panel to measure it, which would start the animation again. Then a link's underline draws on hover and a comment button gives on
+   press. Opacity and clip-path only on load, so no box moves. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  & body::before { clip-path: inset(0 0 0 0); transition: clip-path 0.36s var(--spring-out); }
+  & .am-head h1 { transition: opacity 0.26s var(--spring-out); }
+  & .am-head-meta { transition: opacity 0.26s var(--spring-out) 40ms; }
+  & .am-intro { transition: opacity 0.26s var(--spring-out) 80ms; }
+  @starting-style {
+    & body::before { clip-path: inset(0 100% 0 0); }
+    &[dir="rtl"] body::before { clip-path: inset(0 0 0 100%); }
+    & .am-head h1, & .am-head-meta, & .am-intro { opacity: 0; }
+  }
+
+  & .am-comment-btn { transition: color 0.15s, border-color 0.15s, transform 0.14s var(--spring-out); }
+  & .am-comment-btn:active { transform: scale(0.9); }
+  /* The underline draws in over 0.22s and retracts over 0.12s; a touch screen has no hover, so there the keyboard draws it. */
+  & .am-md a {
+    padding-bottom: 0.1em;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    transition: background-size 0.12s ease;
+  }
+  /* A right-to-left page draws from its own start edge. */
+  &[dir="rtl"] .am-md a { background-position: 100% 100%; }
+  & .am-md a:focus-visible { background-size: 100% 1px; transition: background-size 0.22s var(--spring-out); }
+  @media (hover: hover) and (pointer: fine) {
+    & .am-md a:hover { background-size: 100% 1px; transition: background-size 0.22s var(--spring-out); }
+  }
 }`
 };
 

@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { main } from '../src/cli.js';
 import { renderDoc } from '../src/render.js';
 import { renderVideo } from '../src/video/render.js';
-import { themeNames } from '../src/themes/registry.js';
+import { themeNames, getTheme } from '../src/themes/registry.js';
 import { RUNTIME_JS } from '../src/assets.js';
 
 let dir;
@@ -99,4 +99,26 @@ test('themes: a theme with a fixed mode forces it in video', async () => {
   assert.match(html, /data-theme="3b1b" data-mode="dark"/);
   assert.match(html, /html\[data-video\]\[data-theme="3b1b"\][^{]*\{\n {2}color-scheme: dark;/);
   assert.match(html, /html\[data-video\]\[data-theme="3b1b"\]\[data-mode="auto"\] \{\n {2}color-scheme: light dark;/);
+});
+
+
+// Spring's motion (src/themes/spring.js). A theme file can hold no keyframes (am theme check: every selector starts with &), so the entrance is
+// @starting-style; it runs on screen only and never under reduced motion. It hides nothing inside a panel and moves no box: the sheet planner
+// hides and shows each panel to measure it, and a display change starts a @starting-style transition again.
+test('themes: spring animates with @starting-style outside the panels, on screen and never under reduced motion', () => {
+  const { css } = getTheme('spring');
+  assert.doesNotMatch(css, /@keyframes/);
+  const at = css.indexOf('@media screen and (prefers-reduced-motion: no-preference)');
+  assert.ok(at > 0, 'the motion sits in one screen and no-preference block');
+  assert.doesNotMatch(css.slice(0, at), /transition:|@starting-style/, 'nothing moves outside it');
+  const motion = css.slice(at);
+  const starting = motion.match(/@starting-style \{([^}]*)\}/)[1];
+  assert.doesNotMatch(starting, /\.am-panel/);
+  for (const declaration of starting.split(';').map((s) => s.trim()).filter(Boolean)) {
+    assert.match(declaration, /^(?:&[^{]*\{\s*)?(?:opacity|clip-path):/, `${declaration}: the entrance hides with opacity or clip-path only`);
+  }
+  const hoverAt = motion.indexOf('@media (hover: hover) and (pointer: fine) {');
+  assert.ok(hoverAt > 0, 'a hover effect waits for a device that hovers');
+  for (const rule of motion.matchAll(/&[^{}]*:hover[^{}]*\{/g)) assert.ok(rule.index > hoverAt, `${rule[0]} is outside the hover media query`);
+  assert.match(motion, /& \.am-md a:focus-visible \{ background-size: 100% 1px;/, 'the keyboard draws the underline too');
 });

@@ -1,9 +1,9 @@
 // Spring: the spring.io look. A pale teal ground, flat white cards with a brand-green top edge and a lime badge for the panel letter, dark Spring
-// green for links, and the hero's geometric shapes (a brand triangle with a lime one inside, a lime block with a round end, a brand block) at the
-// end of the sheet's head. Diagrams and charts take the two greens too. spring.io has no dark mode: the dark set keeps the lime on a green-black.
+// green for links, and the two-green bar of its guides along the top edge. Diagrams and charts take the two greens too. spring.io has no dark
+// mode: the dark set keeps the lime on a green-black.
 import { SANS, MONO } from './fonts.js';
 
-// The two greens of spring.io: the brand green and the lime of its tags and hero shapes.
+// The two greens of spring.io: the brand green and the lime of its tags.
 const GREEN = '#6db33f';
 const LIME = '#80ea6e';
 
@@ -56,30 +56,5 @@ export default {
 & .am-panel-id { font-weight: 700; }
 & .am-panel-head h2 { font-weight: 700; letter-spacing: -0.01em; }
 & .am-md blockquote { border-inline-start-color: ${GREEN}; color: var(--ink); }
-/* The sheet's head: the hero shapes at its end, below the toolbar (a brand triangle with a lime one inside, a lime block with a round end,
-   a brand block). The doc and explorer heads stay as they are. */
-& main:has(> .am-frame) .am-head { position: relative; min-height: 136px; }
-& main:has(> .am-frame) .am-head::after {
-  content: ""; position: absolute; inset-inline-end: 0; top: 32px; bottom: 0; width: 520px; max-width: 44%; pointer-events: none;
-  background:
-    linear-gradient(to bottom left, transparent 50%, ${LIME} 50%) no-repeat right 388px bottom / 130px 46px,
-    linear-gradient(to bottom left, transparent 50%, ${GREEN} 50%) no-repeat right 388px bottom / 130px 72px,
-    radial-gradient(circle closest-side, ${LIME} 99%, transparent 100%) no-repeat right 282px bottom / 76px 76px,
-    linear-gradient(${LIME}, ${LIME}) no-repeat right 150px bottom / 170px 76px,
-    linear-gradient(${GREEN}, ${GREEN}) no-repeat right 0 bottom / 150px 100%;
-}
-/* Narrower: the triangles go first, then the whole group. */
-@media (max-width: 1240px) {
-  & main:has(> .am-frame) .am-head::after {
-    width: 358px;
-    background:
-    radial-gradient(circle closest-side, ${LIME} 99%, transparent 100%) no-repeat right 282px bottom / 76px 76px,
-    linear-gradient(${LIME}, ${LIME}) no-repeat right 150px bottom / 170px 76px,
-    linear-gradient(${GREEN}, ${GREEN}) no-repeat right 0 bottom / 150px 100%;
-  }
-}
-@media (max-width: 900px) {
-  & main:has(> .am-frame) .am-head { min-height: 0; }
-  & main:has(> .am-frame) .am-head::after { display: none; }
 }`,
 };

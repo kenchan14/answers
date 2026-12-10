@@ -448,6 +448,7 @@ am export page.html --pdf page.pdf --png out/
 - At least one flag is required. The page must be an existing `.html` file.
 - It needs Chrome / Chromium / Edge and Node.js 22 or later (built-in `WebSocket`), like `am video --mp4` / `--webm`; set `AM_CHROME` when the browser is not in a usual place.
 - A PDF or PNG is a picture: the page's reply, remarks, theme switch and Before/After switches do not work in it.
+- To save one diagram, not the page: open its viewer (the button in the diagram's corner) and click **Download SVG** or **Download PNG**. The file carries the colors and fonts the viewer shows, on the viewer's paper, so it opens anywhere; it is named after the panel title.
 
 ## Languages
 

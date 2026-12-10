@@ -448,6 +448,7 @@ am export page.html --pdf page.pdf --png out/
 - 两个参数至少要给一个。页面必须是已存在的 `.html` 文件。
 - 需要 Chrome / Chromium / Edge 和 Node.js 22 或更新版本（内置 `WebSocket`），和 `am video --mp4` / `--webm` 一样；不在常见位置时用 `AM_CHROME` 指定。
 - PDF 或 PNG 是图片：页面上的回复、批注、主题切换和 Before/After 切换在图片里都不能用。
+- 只导出一张图表：点图表角落的按钮打开查看器，再点**下载 SVG**或**下载 PNG**。文件带上查看器里显示的颜色和字体，底色是查看器的纸色，放到哪里都能打开；文件名取自面板标题。
 
 ## 语言
 

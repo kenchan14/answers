@@ -519,6 +519,22 @@ body.am-has-reply-bar { padding-block-end: 72px; }
   color: var(--accent); border-color: var(--accent); background: var(--fill); transform: scale(1.05);
 }
 .am-lightbox-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.am-lightbox-save {
+  height: 32px; padding: 0 12px;
+  background: var(--paper);
+  border: var(--bw, 1px) solid var(--line-2);
+  border-radius: 16px;
+  color: var(--ink);
+  font: var(--am-fs-small)/1 var(--font-sans, sans-serif);
+  cursor: pointer;
+  display: inline-flex; align-items: center;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.am-lightbox-save:hover { color: var(--accent); border-color: var(--accent); background: var(--fill); }
+.am-lightbox-save:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.am-lightbox-save[aria-busy="true"] { opacity: 0.6; cursor: progress; }
 
 .am-lightbox-stage {
   position: absolute;

@@ -332,6 +332,8 @@ export const hasSubtitle = (html) => html.includes('class="am-node-sub"');
 
 function lightboxShell(ui, hasDiagrams) {
   if (!hasDiagrams) return '';
+  const t = ui.diagramExport;
+  const save = (action, label) => `<button class="am-lightbox-save" type="button" data-action="${action}" data-done="${esc(t.saved)}" data-failed="${esc(t.failed)}">${esc(label)}</button>`;
   return `<div class="am-lightbox" hidden aria-modal="true" role="dialog" aria-label="${esc(ui.diagram)}" data-expand="${esc(ui.expand)}">
 <div class="am-lightbox-backdrop"></div>
 <div class="am-lightbox-header">
@@ -340,6 +342,8 @@ function lightboxShell(ui, hasDiagrams) {
 <span class="am-lightbox-title-text"></span>
 </div>
 <div class="am-lightbox-actions">
+${save('svg', t.svg)}
+${save('png', t.png)}
 <button class="am-lightbox-close" data-action="close" title="${esc(ui.close)}" aria-label="${esc(ui.close)}">✕</button>
 </div>
 </div>

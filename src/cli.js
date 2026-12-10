@@ -71,7 +71,7 @@ const FORMAT = `Draft format (extended Markdown)
 
 ---
 template: sheet        # sheet: blueprint board (default, multi-panel grid) | doc: linear explainer (one column + contents)
-theme: auto            # auto (default): paper for the doc template or text only, blueprint with diagrams | blueprint | shadcn | paper; switchable in the page
+theme: auto            # auto (default): paper for the doc template or text only, blueprint with diagrams | blueprint | shadcn | paper | spring; switchable in the page
 title: Page title      # or use "# Title" as the first line of the body
 subtitle: Subtitle     # optional
 file: tcp-handshake    # optional: the file name, ASCII letters and digits; use it when the title has few or none
@@ -178,7 +178,7 @@ const VIDEO_FORMAT = `Video draft format (am video)
 title: TCP three-way handshake
 subtitle: Why three steps      # optional, subtitle on the title card
 file: tcp-handshake            # optional: the file name, as in a page draft
-theme: blueprint               # blueprint: drawing style (auto picks it; follows the theme in am config) | shadcn: cards | 3b1b: dark
+theme: blueprint               # blueprint: drawing style (auto picks it; follows the theme in am config) | shadcn: cards | spring: Spring greens | 3b1b: dark
 mode: light                    # light | dark (blueprint + dark is a dark-blue drawing)
 ---
 > Title-card narration (optional; without it the title card stays for 2.4 seconds)

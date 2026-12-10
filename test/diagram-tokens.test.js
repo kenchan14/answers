@@ -39,11 +39,18 @@ test('base.css: every diagram token is read with a fallback, so a theme that set
     assert.match(css, new RegExp(`var\\(${token}, `), `the page styles read ${token} with a fallback`);
     assert.doesNotMatch(css, new RegExp(`var\\(${token}\\)`), `${token} is never read without a fallback`);
   }
-  // The built-in themes set none of them.
+  // The built-in themes other than spring set none of them. Spring sets every one in light and dark (so a theme file made from it keeps
+  // its values) and none in common, and its values pass the color and link checks.
   for (const t of themes('video')) {
-    for (const set of [t.tokens, t.video?.tokens].filter(Boolean).flatMap((g) => [g.common, g.light, g.dark])) {
-      for (const token of DIAGRAM_TOKENS) assert.ok(!(token in (set ?? {})), `${t.name} does not set ${token}`);
+    const sets = [t.tokens, t.video?.tokens].filter(Boolean).flatMap((g) => [g.common, g.light, g.dark]);
+    if (t.name !== 'spring') {
+      for (const set of sets) for (const token of DIAGRAM_TOKENS) assert.ok(!(token in (set ?? {})), `${t.name} does not set ${token}`);
+      continue;
     }
+    assert.ok(!Object.keys(sets[0]).some((k) => DIAGRAM_TOKENS.includes(k)), 'spring sets no diagram token in common');
+    for (const set of sets.slice(1)) assert.ok(DIAGRAM_TOKENS.every((k) => k in set), 'spring light and dark set every diagram token');
+    assert.deepEqual(checkColors(t), { errors: [], warnings: [] });
+    assert.deepEqual(themeLinks(t), []);
   }
 });
 
@@ -77,7 +84,7 @@ test('markup: node and actor labels carry their own class, so a theme never need
   assert.doesNotMatch(html, /<text [^>]*class="am-node-text"[^>]*>go<\/text>/, 'an edge label is not node text');
 });
 
-test('tokens: a theme that sets diagram tokens emits them under its own root, and the built-in themes emit none', () => {
+test('tokens: a theme that sets diagram tokens emits them under its own root; a built-in theme that sets none emits none', () => {
   const { theme, errors } = normalizeTheme('t', themeWith({ common: { '--node-width': '2.5px', '--node-shadow': 'drop-shadow(3px 3px 0 #111111)' }, light: { '--hi-fill': '#ffe600', '--hi-text': '#111111' } }));
   assert.deepEqual(errors, []);
   const { html } = renderDoc('## A\n```flow\nA -> *B\n```\n', { theme: 't' }, {}, { themes: withThemes([theme]) });
@@ -85,8 +92,11 @@ test('tokens: a theme that sets diagram tokens emits them under its own root, an
   assert.match(block, /--node-width: 2\.5px;/);
   assert.match(block, /--node-shadow: drop-shadow\(3px 3px 0 #111111\);/);
   assert.match(block, /--hi-fill: #ffe600;/);
+  // Every page carries every built-in theme, so look under each root: blueprint sets none, spring sets its own there.
   const builtin = renderDoc('## A\n```flow\nA -> *B\n```\n', { theme: 'blueprint' }).html;
-  assert.doesNotMatch(builtin, /--(node|hi|edge|actor|note|cluster|lifeline)-[a-z]+: /);
+  const blockOf = (name) => builtin.match(new RegExp(`html\\[data-theme="${name}"\\], html\\[data-theme="${name}"\\]\\[data-mode="light"\\] \\{([^}]*)\\}`))[1];
+  assert.doesNotMatch(blockOf('blueprint'), /--(node|hi|edge|actor|note|cluster|lifeline)-[a-z]+: /);
+  assert.match(blockOf('spring'), /--node-stroke: #6db33f;/);
 });
 
 test('lengths: a bare number means px, and a bad length is an error in common, light, dark and video tokens', () => {

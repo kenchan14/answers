@@ -120,7 +120,7 @@ AM_EOF
 ```markdown
 ---
 template: sheet     # sheet board (default, one-screen overview) | doc linear explanation (read step by step; with 3+ sections it gets an outline rail, `outline: left | right`, default right) | explorer interactive architecture viewer (see "Choose `explorer`" below)
-theme: auto         # auto (default): paper for doc or text-only drafts, blueprint with diagrams | blueprint | shadcn | paper | a theme the user made (am list shows it)
+theme: auto         # auto (default): paper for doc or text-only drafts, blueprint with diagrams | blueprint | shadcn | paper | spring | a theme the user made (am list shows it)
 title: Title
 subtitle: One-line summary     # optional
 file: tcp-handshake # when the title has few or no English letters: a short English name for the file

@@ -13,7 +13,7 @@ answer-me-with-html
     *render.js | 渲染流水线
     components/ | flow、sequence、tree 等组件
     lint/ste.js | 写作检查
-    themes/ | blueprint、shadcn、paper
+    themes/ | blueprint、shadcn、paper、spring
     templates/ | sheet 与 doc 模板
     runtime/ | 页面脚本
   skills/answer-me-with-html

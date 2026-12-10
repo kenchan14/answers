@@ -387,7 +387,8 @@ test('page: the chart styles come with a chart only, and a page without one is u
   const without = renderDoc(PAGE('```limits\nA | 1 / 2\n```'), { theme: 'blueprint' }).html;
   assert.match(withChart, /\.am-ch-s1 \{ fill: var\(--series-1, /);
   assert.match(withChart, /--am-ch-2: /);
-  assert.doesNotMatch(without, /am-ch-|--series-/);
+  // The series tokens of a theme that sets them (spring) are in every page; what a page without a chart lacks is their reader.
+  assert.doesNotMatch(without, /\.am-ch-|--am-ch-|var\(--series-/);
   // A chart in a code fence, or the word chart in text, does not bring the styles.
   assert.doesNotMatch(renderDoc(PAGE('A chart is a picture of numbers.\n\n```js\nconst chart = 1;\n```'), { theme: 'blueprint' }).html, /\.am-ch-s1/);
 });

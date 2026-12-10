@@ -312,6 +312,7 @@ export default {
   th_blueprint: 'An engineering drawing',
   th_shadcn: 'Clean cards',
   th_paper: 'Set for long reading',
+  th_spring: 'Spring greens, flat cards',
   s6_note: 'Every page also has a theme and mode switch in its top-right corner.',
   s6_frame_title: 'The TCP page in the selected theme',
   s6_catalog: 'Browse the theme catalog',

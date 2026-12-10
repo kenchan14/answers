@@ -13,7 +13,7 @@ answer-me-with-html
     *render.js | the pipeline
     components/ | flow, sequence, tree ...
     lint/ste.js | writing check
-    themes/ | blueprint, shadcn, paper
+    themes/ | blueprint, shadcn, paper, spring
     templates/ | sheet and doc
     runtime/ | page script
   skills/answer-me-with-html
